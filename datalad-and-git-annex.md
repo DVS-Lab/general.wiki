@@ -60,14 +60,12 @@ I also want to add in my stable scripts and code from the parent project. Note t
 cp -rL ../srndna-test/*.sh .
 cp -rL ../srndna-test/stimuli .
 cp -rL ../srndna-test/code .
+cp -rL ../srndna/README.md .
 mkdir -p derivatives/fsl/
 cp -rL ../srndna-test/derivatives/fsl/templates derivatives/fsl/.
 git add .
-git commit -m "add scripts from srndna-test repo"
-cp -rL ../srndna/masks/ .
-cp -rL ../srndna/README.md .
-git add .
-git commit -m "add masks and README.md from srndna repo"
+git commit -m "add README and scripts from srndna-test repo"
+cp -rL ../srndna/masks/ . # these will get added to the annex below (via datalad save)
 ```
 
 ## Saving and adding new data
@@ -86,11 +84,12 @@ datalad run -m "heudiconv, defacing, and mriqc" "bash run_prepdata.sh"
 If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive (though this doesn't seem to happen automatically). So, now we can run the commands below to publish the contents to GitHub and Google Drive.  
 
 ```
+datalad publish --to DVS-Lab-GitHub
 git annex copy --to gdrive
 datalad publish --to DVS-Lab-GitHub
 ```
 
-As far as I know, you need both commands to get your changes onto GitHub and onto the annex. And the order seems to be important because
+As far as I know, you need both commands to get your changes onto GitHub and onto the annex. And the order seems to be important because annex keys change and need to be pushed to GitHub after the `git annex copy` command. Hopefully this will eventually just be one `datalad` command in the future.
 
 If you don't want others to access your data yet, you can make your GitHub sibling private and/or not give them access to the Google Drive folder with the data. For this example, it's only a few subjects and I've tried to make it accessible to everyone. Using OpenNeuro and doi would be a much better solution for permanent archival, and that's what we plan to do with the the full dataset. 
 
@@ -115,3 +114,4 @@ git annex copy --from gdrive
 * Also can't do `datalad status` with this version of datalad?
 * Unlocking/locking files can be a little tricky, so be aware that a locked file cannot be read by some programs (e.g., mriqc).
 * Behavior of the annex can be a little weird/unexpected even with changes to `.gitattributes`. For example, the nifti files in masks don't get added to the annex even though they are > 100kb if I `git add .` them, so better to led datalad sort this out automatically with its save command. 
+* Need to be careful with annexing the fsf files from FSL. May need to adjust `.gitattributes` file so that they never get annexed.
