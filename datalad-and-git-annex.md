@@ -3,8 +3,7 @@ Version control for our code helps us keep track of changes and reproducibility.
 # Background Reading
 What should you know before using datalad? There's a lot of great information online about datalad, so I won't regurgitate it here. But, you should probably skim through the [datalad handbook](http://handbook.datalad.org/en/latest/index.html) before jumping into using it on your own. There's also a nice [cheat sheet](http://handbook.datalad.org/en/latest/basics/101-136-cheatsheet.html) of the main commands. As you're working through the basic background reading, I suggest focusing on the following points:
 
-* similarities with git
-* overlap with [git-annex](https://git-annex.branchable.com/)
+* similarities with git and overlap with [git-annex](https://git-annex.branchable.com/)
 * creating datasets
 * linking with GitHub and Google Drive
 * running commands and logging output
@@ -27,16 +26,16 @@ datalad create --annex-version 7 --text-no-annex --description "SRNDNA public te
 
 Note that the `--description` should relate to what the data is and where it is. I couldn't find documentation for the `--shared-access group` option, but I think this is important for sharing later. Weirdly, it wasn't available as an option when I first started testing with datalad version 0.12.0rc5, but this could've been a weird quirk of what I was doing. 
 
-Now you have a dataset and you're in it, but you still want to set up a remote before going much further. The remote is where your data (i.e., your big files) will go  (it is the annex). For this step, I'm using rclone and their integration with git-annex and Google Drive. I was initially using another one (insert link), but I could only push data to the annex and I couldn't pull it down (note that this other remote might also lose access to Google Drive soon). 
+Now you have a dataset and you're in it, but you still want to set up a remote before going much further. The remote is where your data (i.e., your big files) will go  (it is the annex). For this step, I'm using rclone and their integration with git-annex and Google Drive. I was initially using another [git-annex-remote-googledrive](https://github.com/Lykos153/git-annex-remote-googledrive), but I could only push data to the annex and I couldn't pull it down (note that this method might also lose access to Google Drive soon). 
 
 ```
 git annex initremote gdrive type=external externaltype=rclone target=dvs-temple prefix=srndna-public-test/annex chunk=50MiB encryption=none rclone_layout=lower
 ```
 
-In the command above, `dvs-temple` is the name of the remote I set up with rclone (the setup is really easy and reliable, though maybe a little slow). The `prefix=srndna-public-test/annex` is where the data will be stored in my Google Drive. Finally, the `gdrive` is how this remote will be recognized by git-annex (and datalad?) later. 
+In the command above, `target=dvs-temple` is the name of the remote I set up with rclone (the setup is really easy and reliable, though maybe a little slow). The `prefix=srndna-public-test/annex` is where the data will be stored in my Google Drive. Finally, the `gdrive` is how this remote will be recognized by git-annex (and datalad?) later. 
 
 
-Now we need another place to store code and sym links that can be version controlled. For this step, the datalad create-sibling-github command allows us to create a sibling dataset on the lab GitHub. We'll publish changes here and hopefully this is where folks can download the test data before it lands on OpenNeuro.
+Now we need another place to store code and sym links that can be version controlled. For this step, the `datalad create-sibling-github` command allows us to create a sibling dataset on the lab GitHub. We'll publish changes here and hopefully this is where folks can download the test data before it lands on OpenNeuro.
 
 ```
 datalad create-sibling-github srndna-public-test -s DVS-Lab-GitHub --github-organization DVS-Lab --publish-depends gdrive
@@ -84,7 +83,7 @@ datalad run -m "heudiconv, defacing, and mriqc" "bash run_prepdata.sh"
 ```
 
 ## Publishing the data
-If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive (though this doesn't seem to happen automatically). So, now we can run the command below to publish the contents to GitHub and Google Drive.  
+If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive (though this doesn't seem to happen automatically). So, now we can run the commands below to publish the contents to GitHub and Google Drive.  
 
 ```
 datalad publish --to gdrive
@@ -99,7 +98,7 @@ Note that this command will publish the code to the master branch and the sym li
 
 
 ## Accessing the published data
-Assuming you have access to the folder on my Google Drive, you should be able to install this dataset and run it on your own computer using the commands below.
+Assuming you have access to the folder on my Google Drive*, you should be able to install this dataset and run it on your own computer using the commands below.
 
 ```
 datalad install https://github.com/DVS-Lab/srndna-public-test
@@ -108,7 +107,7 @@ git annex enableremote gdrive type=external externaltype=rclone target=dvs-templ
 git annex copy . --from gdrive
 ```
 
-
+*POTENTIAL ISSUE: How could someone else set up a RClone remote to my own personal drive? I guess they see it as "shared with you" if I share it. This is how I have things set up for K-Lab at Rutgers, but I only see their "Temple" Folder.
 
 ## Troubleshooting
 * `datalad save . -m "initial save" --version-tag "initialsetup"` didn't let me use the `--jobs 5` argument
