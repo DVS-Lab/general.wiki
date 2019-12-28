@@ -86,7 +86,7 @@ datalad run -m "heudiconv, defacing, and mriqc" "bash run_prepdata.sh"
 If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive (though this doesn't seem to happen automatically). So, now we can run the commands below to publish the contents to GitHub and Google Drive.  
 
 ```
-datalad publish --to gdrive
+datalad publish --to DVS-Lab-GitHub
 git annex copy --to gdrive
 ```
 
