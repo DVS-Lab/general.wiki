@@ -103,11 +103,12 @@ Assuming you have access to the folder on my Google Drive*, you should be able t
 ```
 datalad install https://github.com/DVS-Lab/srndna-public-test
 cd srndna-public-test
+datalad siblings -d "/Users/tug87422/gitprojects/srndna-public-test" enable -s gdrive
 git annex enableremote gdrive type=external externaltype=rclone target=dvs-temple prefix=srndna-public-test/annex chunk=50MiB encryption=none rclone_layout=lower
 git annex copy . --from gdrive
 ```
 
-*POTENTIAL ISSUE: How could someone else set up a RClone remote to my own personal drive? I guess they see it as "shared with you" if I share it. This is how I have things set up for K-Lab at Rutgers, but I only see their "Temple" Folder.
+*POTENTIAL ISSUE: How could someone else set up a RClone remote to my own personal drive? I guess they see it as "shared with you" if I share it. This is how I have things set up for K-Lab at Rutgers, but I only see their "Temple" Folder right now.
 
 ## Troubleshooting
 * `datalad save . -m "initial save" --version-tag "initialsetup"` didn't let me use the `--jobs 5` argument
