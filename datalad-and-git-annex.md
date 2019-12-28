@@ -102,7 +102,6 @@ Assuming you have access to the folder on my Google Drive*, you should be able t
 ```
 datalad install https://github.com/DVS-Lab/srndna-public-test
 cd srndna-public-test
-datalad siblings -d "srndna-public-test downloaded from gdrive" enable -s gdrive
 git annex enableremote gdrive type=external externaltype=rclone target=dvs-temple prefix=srndna-public-test/annex chunk=50MiB encryption=none rclone_layout=lower
 git annex copy --from gdrive
 ```
