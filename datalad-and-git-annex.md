@@ -84,7 +84,7 @@ datalad run -m "heudiconv, defacing, and mriqc" "bash run_prepdata.sh"
 ```
 
 ## Publishing the data
-If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive. So, now we can run the command below to publish the contents to GitHub and Google Drive.  
+If you're using git-annex and/or datalad, you are probably interested in backing up, sharing, and/or managing your data. By publishing to a remote (e.g., GitHub and Google Drive), we can back up our data and share it with others more easily. Recall that when we first set up the dataset (i.e., the folder on the local computer) and its sibling (i.e., the GitHub repo that will mirror everything), we included the `--publish-depends gdrive` option which should force it to push changes to the data to my Google Drive (though this doesn't seem to happen automatically). So, now we can run the command below to publish the contents to GitHub and Google Drive.  
 
 ```
 datalad publish --to gdrive
@@ -99,10 +99,13 @@ Note that this command will publish the code to the master branch and the sym li
 
 
 ## Accessing the published data
-Assuming you have access to the folder on my Google Drive, you should be able to install this dataset and run it on your own computer
+Assuming you have access to the folder on my Google Drive, you should be able to install this dataset and run it on your own computer using the commands below.
 
 ```
-git annex enableremote rcloneremotetest type=external externaltype=rclone target=dvs-temple prefix=srndna-public-test/annex chunk=50MiB encryption=none rclone_layout=lower
+datalad install https://github.com/DVS-Lab/srndna-public-test
+cd srndna-public-test
+git annex enableremote gdrive type=external externaltype=rclone target=dvs-temple prefix=srndna-public-test/annex chunk=50MiB encryption=none rclone_layout=lower
+git annex copy . --from gdrive
 ```
 
 
