@@ -1,10 +1,10 @@
 # Making figures in Adobe Illustrator
 
 ##### Table of Contents  
-[Intro](#headers)  
-[Getting Started](#headers)  
-[Your First Figure](#headers)  
-[Quick Tips](#headers)  
+[Intro](##headers)  
+[Getting Started](##headers)  
+[Your First Figure](##headers)  
+[Quick Tips](##headers)  
 
 
 
