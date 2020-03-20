@@ -5,6 +5,7 @@
 2. [Getting Started](#2)
 3. [Your First Figure](#3)
 4. [Quick Tips](#4)
+5. [Outside Resources](#5)
 
 <a name="1"></a>
 ### Introduction
@@ -27,6 +28,13 @@ If you're doing your analysis using languages such as Python or R, you can save 
 <a name="3"></a>
 ### Your First Figure
 
+Here are some initial things to consider as you're preparing your figures:
+  * For each figure, you'll want one *.ai file
+  * Be sure to set everything to the right color format (RGB) at the outset
+  * Before you get started, set your art board to the correct size. Journals will have 1-column and 2-column options for figures (some will have an option for 1.5 column figures). The journal should say exactly how big this. 
+  * Use Arial font (this is required by some journals).
+  * Minimum font size should be 6 pts. 
+
 <a name="4"></a>
 ### Quick Tips
 
@@ -36,3 +44,6 @@ If you're doing your analysis using languages such as Python or R, you can save 
 * Bring guides to your artboard: **click and drag** from either the horizontal or vertical ruler on your artboard.
 
 
+### Outside Resources
+<a name="5"></a>
+* <a href="https://www.youtube.com/watch?v=15CuVtoGF-8">Adobe Illustrator for Scientists #5: Making Data figures: aligning</a>
