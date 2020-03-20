@@ -30,5 +30,9 @@ If you're doing your analysis using languages such as Python or R, you can save 
 <a name="4"></a>
 ### Quick Tips
 
+* Cursor to select a group of objects: press **v**
+* Cursor to select an individual object: press **a**
+* Maintain aspect ratio when resizing an object: hold **shift**
+* Bring guides to your artboard: **click and drag** from either the horizontal or vertical ruler on your artboard.
 
 
