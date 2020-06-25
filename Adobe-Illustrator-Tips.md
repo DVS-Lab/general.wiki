@@ -34,6 +34,7 @@ Here are some initial things to consider as you're preparing your figures:
   * Before you get started, set your art board to the correct size. Journals will have 1-column and 2-column options for figures (some will have an option for 1.5 column figures). The journal should say exactly how big this. 
   * Use Arial font (this is required by some journals).
   * Minimum font size should be 6 pts. 
+  * Remove all of the text labels that you likely exported as a part of your original file and replace them with Adobe Illustrator text.
 
 <a name="4"></a>
 ### Quick Tips
